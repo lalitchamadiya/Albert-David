@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Enquiry #AD-{{ enquiry.pk|stringformat:"04d" }} | Administration | Albert David PIMS{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+            <div>
+                <h1 class="display-6 fw-bold mb-1">{{ enquiry.subject }}</h1>
+                <p class="mb-0 text-white-50">Reference #AD-{{ enquiry.pk|stringformat:"04d" }} &bull; {{ enquiry.get_enquiry_type_display }}</p>
+            </div>
+            <a href="{% url 'administration:enquiries' %}" class="btn btn-glass-light btn-pill px-4">
+                <i class="bi bi-arrow-left me-1"></i>Back to Enquiries
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        {% include "administration/_nav.html" %}
+
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="card-ad p-4 p-md-5">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="badge badge-soft-teal">{{ enquiry.get_enquiry_type_display }}</span>
+                        <span class="small text-muted">{{ enquiry.created_at|date:"d M Y, h:i A" }}</span>
+                    </div>
+                    <h2 class="h5 fw-bold mb-3">Message</h2>
+                    <div class="text-muted mb-4">{{ enquiry.message|linebreaks }}</div>
+
+                    {% if enquiry.product %}
+                    <div class="p-3 rounded-3 border bg-light small">
+                        <strong>Related Product:</strong>
+                        <a href="{% url 'products:detail' enquiry.product.slug %}" target="_blank">{{ enquiry.product.name }} ({{ enquiry.product.code }})</a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card-ad p-4 mb-4">
+                    <h2 class="h6 fw-bold mb-3">Sender Information</h2>
+                    <dl class="small mb-0 row g-2">
+                        <dt class="col-4 text-muted">Name</dt>
+                        <dd class="col-8 mb-1">{{ enquiry.full_name }}</dd>
+                        <dt class="col-4 text-muted">Email</dt>
+                        <dd class="col-8 mb-1"><a href="mailto:{{ enquiry.email }}">{{ enquiry.email }}</a></dd>
+                        <dt class="col-4 text-muted">Phone</dt>
+                        <dd class="col-8 mb-1">{{ enquiry.phone|default:"—" }}</dd>
+                        <dt class="col-4 text-muted">Org</dt>
+                        <dd class="col-8 mb-0">{{ enquiry.organization|default:"—" }}</dd>
+                    </dl>
+                </div>
+
+                <div class="card-ad p-4">
+                    <h2 class="h6 fw-bold mb-3">Update Status</h2>
+                    <form method="post" action="{% url 'administration:update_enquiry_status' enquiry.pk %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="next" value="{% url 'administration:enquiry_detail' enquiry.pk %}">
+                        <select name="status" class="form-select mb-3">
+                            {% for val, label in status_choices %}
+                            <option value="{{ val }}" {% if enquiry.status == val %}selected{% endif %}>{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                        <button type="submit" class="btn btn-ad-teal btn-pill w-100">Update Status</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+

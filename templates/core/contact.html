@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Us | Albert David PIMS{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1 class="h2 fw-bold mb-1">Contact &amp; Communication</h1>
+        <p class="mb-0 text-white-50">Reach out for product information, healthcare services, or distribution partnerships.</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card-ad p-4 h-100">
+                    <div class="icon-box mb-3"><i class="bi bi-geo-alt"></i></div>
+                    <h2 class="h6 fw-bold">Corporate Office</h2>
+                    <p class="small text-muted mb-0">
+                        Albert David Pharmaceutical Information Center<br>
+                        Kolkata, West Bengal, India
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card-ad p-4 h-100">
+                    <div class="icon-box icon-box-navy mb-3"><i class="bi bi-envelope"></i></div>
+                    <h2 class="h6 fw-bold">General &amp; Medical Queries</h2>
+                    <p class="small text-muted mb-0">
+                        info@albertdavid-pims.example<br>
+                        Mon – Fri, 9:30 AM – 6:00 PM IST
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card-ad p-4 h-100">
+                    <div class="icon-box mb-3"><i class="bi bi-chat-dots"></i></div>
+                    <h2 class="h6 fw-bold">Submit a Formal Enquiry</h2>
+                    <p class="small text-muted mb-3">Use our online enquiry form to track responses directly.</p>
+                    <a href="{% url 'enquiries:create' %}" class="btn btn-ad-teal btn-sm">Open Enquiry Form</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+

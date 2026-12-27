@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Enquiries | Administration | Albert David PIMS{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1 class="display-6 fw-bold mb-1">Manage Enquiries</h1>
+        <p class="mb-0 text-white-50">Review incoming customer, product, and distributor enquiries and update status.</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        {% include "administration/_nav.html" %}
+
+        <form method="get" class="card-ad p-3 mb-4">
+            <div class="row g-2 align-items-end">
+                <div class="col-md-4">
+                    <label for="enq-q" class="form-label small fw-semibold text-muted mb-1">Search</label>
+                    <input type="text" id="enq-q" name="q" value="{{ query }}" class="form-control form-control-sm"
+                           placeholder="Name, email, subject, or org...">
+                </div>
+                <div class="col-md-3">
+                    <label for="enq-type" class="form-label small fw-semibold text-muted mb-1">Type</label>
+                    <select id="enq-type" name="type" class="form-select form-select-sm">
+                        <option value="">All Types</option>
+                        {% for val, label in type_choices %}
+                        <option value="{{ val }}" {% if selected_type == val %}selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label for="enq-status" class="form-label small fw-semibold text-muted mb-1">Status</label>
+                    <select id="enq-status" name="status" class="form-select form-select-sm">
+                        <option value="">All Statuses</option>
+                        {% for val, label in status_choices %}
+                        <option value="{{ val }}" {% if selected_status == val %}selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-2 d-flex gap-2">
+                    <button type="submit" class="btn btn-sm btn-ad-primary btn-pill flex-grow-1">Filter</button>
+                    <a href="{% url 'administration:enquiries' %}" class="btn btn-sm btn-outline-secondary btn-pill" title="Reset"><i class="bi bi-arrow-counterclockwise"></i></a>
+                </div>
+            </div>
+        </form>
+
+        <div class="card-ad overflow-hidden">
+            <div class="table-responsive">
+                <table class="table table-hover table-ad mb-0 align-middle">
+                    <thead>
+                        <tr>
+                            <th>Ref</th>
+                            <th>Sender</th>
+                            <th>Subject</th>
+                            <th>Type</th>
+                            <th>Status</th>
+                            <th>Update</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for enquiry in enquiries %}
+                        <tr>
+                            <td class="small text-muted">#AD-{{ enquiry.pk|stringformat:"04d" }}</td>
+                            <td>
+                                <div class="fw-semibold small">{{ enquiry.full_name }}</div>
+                                <div class="text-muted" style="font-size:0.78rem;">{{ enquiry.email }}</div>
+                            </td>
+                            <td>
+                                <a href="{% url 'administration:enquiry_detail' enquiry.pk %}" class="fw-semibold text-decoration-none small">{{ enquiry.subject }}</a>
+                                {% if enquiry.product %}<div class="text-muted" style="font-size:0.76rem;">{{ enquiry.product.name }}</div>{% endif %}
+                            </td>
+                            <td class="small">{{ enquiry.get_enquiry_type_display }}</td>
+                            <td>
+                                {% if enquiry.status == 'resolved' %}
+                                    <span class="badge badge-soft-green">Resolved</span>
+                                {% elif enquiry.status == 'in_review' %}
+                                    <span class="badge badge-soft-amber">In Review</span>
+                                {% else %}
+                                    <span class="badge badge-soft-navy">New</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <form method="post" action="{% url 'administration:update_enquiry_status' enquiry.pk %}" class="d-flex gap-1">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="next" value="{% url 'administration:enquiries' %}">
+                                    <select name="status" class="form-select form-select-sm" style="min-width:110px;">
+                                        {% for val, label in status_choices %}
+                                        <option value="{{ val }}" {% if enquiry.status == val %}selected{% endif %}>{{ label }}</option>
+                                        {% endfor %}
+                                    </select>
+                                    <button type="submit" class="btn btn-sm btn-ad-primary btn-pill px-3">Save</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="6" class="text-center text-muted py-5">No enquiries match the selected filters.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+

@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}Submit an Enquiry | Albert David PIMS{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1 class="h2 fw-bold mb-1">Submit an Enquiry</h1>
+        <p class="mb-0 text-white-50">Ask about pharmaceutical products, healthcare services, or distribution partnerships.</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="card-ad p-4 p-md-5">
+                    <h2 class="h4 fw-bold mb-3">Enquiry Details</h2>
+                    <form method="post" novalidate>
+                        {% csrf_token %}
+                        {% if form.non_field_errors %}
+                        <div class="alert alert-danger small">{{ form.non_field_errors }}</div>
+                        {% endif %}
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="{{ form.full_name.id_for_label }}" class="form-label fw-medium">Full Name *</label>
+                                {{ form.full_name }}
+                                {% if form.full_name.errors %}<div class="text-danger small mt-1">{{ form.full_name.errors|join:", " }}</div>{% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="{{ form.email.id_for_label }}" class="form-label fw-medium">Email Address *</label>
+                                {{ form.email }}
+                                {% if form.email.errors %}<div class="text-danger small mt-1">{{ form.email.errors|join:", " }}</div>{% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="{{ form.phone.id_for_label }}" class="form-label fw-medium">Phone Number</label>
+                                {{ form.phone }}
+                                {% if form.phone.errors %}<div class="text-danger small mt-1">{{ form.phone.errors|join:", " }}</div>{% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="{{ form.organization.id_for_label }}" class="form-label fw-medium">Organization</label>
+                                {{ form.organization }}
+                                {% if form.organization.errors %}<div class="text-danger small mt-1">{{ form.organization.errors|join:", " }}</div>{% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="{{ form.enquiry_type.id_for_label }}" class="form-label fw-medium">Enquiry Type *</label>
+                                {{ form.enquiry_type }}
+                                {% if form.enquiry_type.errors %}<div class="text-danger small mt-1">{{ form.enquiry_type.errors|join:", " }}</div>{% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="{{ form.product.id_for_label }}" class="form-label fw-medium">Related Product</label>
+                                {{ form.product }}
+                                {% if form.product.errors %}<div class="text-danger small mt-1">{{ form.product.errors|join:", " }}</div>{% endif %}
+                            </div>
+                            <div class="col-12">
+                                <label for="{{ form.subject.id_for_label }}" class="form-label fw-medium">Subject *</label>
+                                {{ form.subject }}
+                                {% if form.subject.errors %}<div class="text-danger small mt-1">{{ form.subject.errors|join:", " }}</div>{% endif %}
+                            </div>
+                            <div class="col-12">
+                                <label for="{{ form.message.id_for_label }}" class="form-label fw-medium">Message *</label>
+                                {{ form.message }}
+                                {% if form.message.errors %}<div class="text-danger small mt-1">{{ form.message.errors|join:", " }}</div>{% endif %}
+                            </div>
+                        </div>
+
+                        <div class="mt-4 d-flex gap-2 flex-wrap">
+                            <button type="submit" class="btn btn-ad-teal px-4">
+                                <i class="bi bi-send me-1"></i>Submit Enquiry
+                            </button>
+                            <a href="{% url 'core:home' %}" class="btn btn-outline-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card-ad p-4 mb-4">
+                    <h2 class="h6 fw-bold mb-3">How We Handle Enquiries</h2>
+                    <ul class="list-unstyled small text-muted d-flex flex-column gap-2 mb-0">
+                        <li><i class="bi bi-check2-circle text-success me-2"></i>All submissions are stored securely in our centralized database.</li>
+                        <li><i class="bi bi-check2-circle text-success me-2"></i>Signed-in customers can track enquiry status inside their portal.</li>
+                        <li><i class="bi bi-check2-circle text-success me-2"></i>Administrators review and update enquiries promptly.</li>
+                    </ul>
+                </div>
+                <div class="card-ad p-4">
+                    <h2 class="h6 fw-bold mb-2">Important Notice</h2>
+                    <p class="small text-muted mb-0">
+                        For medical emergencies, please contact local emergency services immediately.
+                        Do not submit sensitive personal medical records in this form.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+

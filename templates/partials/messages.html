@@ -1,0 +1,22 @@
+{% if messages %}
+<div class="ad-toast-stack" aria-live="polite" aria-atomic="true">
+    {% for message in messages %}
+    <div class="ad-toast ad-toast-{% if message.tags == 'error' or message.tags == 'danger' %}error{% elif message.tags == 'success' %}success{% elif message.tags == 'warning' %}warning{% else %}info{% endif %}"
+         role="alert" data-toast-duration="5000">
+        <div class="ad-toast-icon" aria-hidden="true">
+            <i class="bi {% if message.tags == 'success' %}bi-check-lg{% elif message.tags == 'error' or message.tags == 'danger' %}bi-exclamation-lg{% elif message.tags == 'warning' %}bi-exclamation-triangle-fill{% else %}bi-info-lg{% endif %}"></i>
+        </div>
+        <div class="ad-toast-body">
+            <div class="ad-toast-title">
+                {% if message.tags == 'success' %}Success{% elif message.tags == 'error' or message.tags == 'danger' %}Attention{% elif message.tags == 'warning' %}Warning{% else %}Info{% endif %}
+            </div>
+            <div class="ad-toast-message">{{ message }}</div>
+        </div>
+        <button type="button" class="ad-toast-close" aria-label="Close">
+            <i class="bi bi-x-lg"></i>
+        </button>
+        <div class="ad-toast-progress"></div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}

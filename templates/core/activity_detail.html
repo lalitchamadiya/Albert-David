@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}{{ activity.title }} | Albert David PIMS{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <span class="badge badge-soft-teal mb-2">{{ activity.get_category_display }}</span>
+        <h1 class="h2 fw-bold mb-1">{{ activity.title }}</h1>
+        <p class="small text-white-50 mb-0"><i class="bi bi-calendar3 me-1"></i>{{ activity.event_date|date:"d F Y" }}</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+                <div class="card-ad p-4 p-md-5">
+                    {% if activity.image %}
+                    <img src="{{ activity.image.url }}" alt="{{ activity.title }}" class="img-fluid rounded-3 mb-4 w-100" style="max-height:380px;object-fit:cover;">
+                    {% endif %}
+                    <p class="lead fw-medium text-dark mb-3">{{ activity.summary }}</p>
+                    <div class="text-muted">{{ activity.content|linebreaks }}</div>
+                    <hr class="my-4">
+                    <a href="{% url 'core:activities' %}" class="btn btn-outline-secondary btn-sm">
+                        <i class="bi bi-arrow-left me-1"></i>Back to Activities
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+

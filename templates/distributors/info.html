@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Distributor Network | Albert David PIMS{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+            <div>
+                <h1 class="h2 fw-bold mb-1">Authorized Distributor Network</h1>
+                <p class="mb-0 text-white-50">Regional partners ensuring reliable access to pharmaceutical products.</p>
+            </div>
+            <div class="d-flex gap-2 flex-wrap">
+                <a href="{% url 'distributors:portal' %}" class="btn btn-ad-teal">
+                    <i class="bi bi-lock me-1"></i>Distributor Portal
+                </a>
+                <a href="{% url 'enquiries:create' %}" class="btn btn-glass-light btn-pill px-3">
+                    Become a Partner
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        {% if regions %}
+        <div class="d-flex flex-wrap gap-2 mb-4">
+            <a href="{% url 'distributors:info' %}"
+               class="btn btn-sm {% if not selected_region %}btn-ad-primary{% else %}btn-outline-secondary{% endif %}">All Regions</a>
+            {% for region in regions %}
+            <a href="{% url 'distributors:info' %}?region={{ region|urlencode }}"
+               class="btn btn-sm {% if selected_region == region %}btn-ad-primary{% else %}btn-outline-secondary{% endif %}">
+                {{ region }}
+            </a>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="row g-4">
+            {% for dist in distributors %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card-ad p-4 h-100">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <span class="badge badge-soft-teal">{{ dist.region }}</span>
+                        <span class="badge badge-soft-green">Approved</span>
+                    </div>
+                    <h2 class="h5 fw-bold mb-1">{{ dist.company_name }}</h2>
+                    <p class="small text-muted mb-3">
+                        <i class="bi bi-geo-alt me-1"></i>{{ dist.city }}, {{ dist.state }}
+                    </p>
+                    <div class="small text-muted d-flex flex-column gap-1">
+                        <span><strong>Contact:</strong> {{ dist.contact_person }}</span>
+                        <span><strong>Phone:</strong> {{ dist.phone }}</span>
+                        <span><strong>License:</strong> {{ dist.license_number }}</span>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12">
+                <div class="card-ad p-5 text-center text-muted">
+                    No approved distributors listed for the selected region.
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}
+

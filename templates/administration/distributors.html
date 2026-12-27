@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Distributors | Administration | Albert David PIMS{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+            <div>
+                <h1 class="display-6 fw-bold mb-1">Manage Distributors</h1>
+                <p class="mb-0 text-white-50">Add partners, review licenses, and approve or suspend distributor access.</p>
+            </div>
+            <a href="{% url 'administration:distributor_add' %}" class="btn btn-ad-teal btn-pill px-4">
+                <i class="bi bi-plus-lg me-1"></i>Add Distributor
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        {% include "administration/_nav.html" %}
+
+        <form method="get" class="card-ad p-3 mb-4">
+            <div class="row g-2 align-items-end">
+                <div class="col-md-6">
+                    <label for="dist-q" class="form-label small fw-semibold text-muted mb-1">Search</label>
+                    <input type="text" id="dist-q" name="q" value="{{ query }}" class="form-control form-control-sm"
+                           placeholder="Company, contact, license, city, or region...">
+                </div>
+                <div class="col-md-4">
+                    <label for="dist-status" class="form-label small fw-semibold text-muted mb-1">Status</label>
+                    <select id="dist-status" name="status" class="form-select form-select-sm">
+                        <option value="">All Statuses</option>
+                        {% for val, label in status_choices %}
+                        <option value="{{ val }}" {% if selected_status == val %}selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-2 d-flex gap-2">
+                    <button type="submit" class="btn btn-sm btn-ad-primary btn-pill flex-grow-1">Filter</button>
+                    <a href="{% url 'administration:distributors' %}" class="btn btn-sm btn-outline-secondary btn-pill" title="Reset"><i class="bi bi-arrow-counterclockwise"></i></a>
+                </div>
+            </div>
+        </form>
+
+        <div class="card-ad overflow-hidden">
+            <div class="table-responsive">
+                <table class="table table-hover table-ad mb-0 align-middle">
+                    <thead>
+                        <tr>
+                            <th>Company</th>
+                            <th>Region / City</th>
+                            <th>License</th>
+                            <th>Status</th>
+                            <th>Quick Update</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for dist in distributors %}
+                        <tr>
+                            <td>
+                                <div class="fw-semibold small">{{ dist.company_name }}</div>
+                                <div class="small text-muted">{{ dist.contact_person }} &bull; {{ dist.phone }}</div>
+                            </td>
+                            <td class="small">{{ dist.region }}<div class="text-muted">{{ dist.city }}, {{ dist.state }}</div></td>
+                            <td class="small fw-medium">{{ dist.license_number }}</td>
+                            <td>
+                                <span class="badge {% if dist.status == 'approved' %}badge-soft-green{% elif dist.status == 'pending' %}badge-soft-amber{% else %}badge-soft-red{% endif %}">
+                                    {{ dist.get_status_display }}
+                                </span>
+                            </td>
+                            <td>
+                                <form method="post" action="{% url 'administration:distributor_status' dist.pk %}" class="d-flex gap-1">
+                                    {% csrf_token %}
+                                    <select name="status" class="form-select form-select-sm" style="min-width:120px;">
+                                        {% for val, label in status_choices %}
+                                        <option value="{{ val }}" {% if dist.status == val %}selected{% endif %}>{{ label }}</option>
+                                        {% endfor %}
+                                    </select>
+                                    <button type="submit" class="btn btn-sm btn-ad-primary btn-pill px-3">Save</button>
+                                </form>
+                            </td>
+                            <td class="text-end">
+                                <div class="d-inline-flex gap-1">
+                                    <a href="{% url 'administration:distributor_edit' dist.pk %}" class="btn btn-sm btn-outline-secondary btn-pill px-3">Edit</a>
+                                    <form method="post" action="{% url 'administration:distributor_delete' dist.pk %}" onsubmit="return confirm('Delete {{ dist.company_name|escapejs }}?');">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn btn-sm btn-outline-danger btn-pill px-3">Delete</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="6" class="text-center text-muted py-5">No distributors found.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+

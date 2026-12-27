@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Sign In | Albert David PIMS{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-9 col-xl-8">
+            <div class="auth-card">
+                <div class="row g-0">
+                    <div class="col-md-5 auth-side-panel d-none d-md-flex">
+                        <div>
+                            <div class="d-flex align-items-center gap-2 mb-4">
+                                <span class="brand-mark" aria-hidden="true">AD</span>
+                                <span class="fw-bold fs-5" style="font-family:'Plus Jakarta Sans',sans-serif;">Albert David</span>
+                            </div>
+                            <h2 class="h3 fw-bold mb-3">Welcome back to your workspace</h2>
+                            <p class="small text-white-50 mb-0">
+                                Access formulation catalogs, track submitted enquiries, and manage authorized partner records securely.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-7 p-4 p-lg-5 bg-white">
+                        <div class="mb-4">
+                            <h1 class="h3 fw-bold mb-1">Sign In</h1>
+                            <p class="text-muted small mb-0">Enter your credentials to continue to your portal.</p>
+                        </div>
+
+                        {% if form.errors %}
+                        <div class="alert alert-danger small" role="alert">
+                            <i class="bi bi-exclamation-triangle-fill me-1"></i>
+                            Invalid username or password. Please try again.
+                        </div>
+                        {% endif %}
+
+                        {% if next and user.is_authenticated %}
+                        <div class="alert alert-warning small" role="alert">
+                            Your account does not have access to that page. Please sign in with an authorized account.
+                        </div>
+                        {% endif %}
+
+                        <form method="post" action="{% url 'login' %}" class="needs-validation" novalidate>
+                            {% csrf_token %}
+                            <div class="mb-3">
+                                <label for="id_username" class="form-label small fw-semibold text-muted">Username</label>
+                                <input type="text" name="username" id="id_username" class="form-control"
+                                       autocomplete="username" required autofocus placeholder="Enter your username">
+                            </div>
+                            <div class="mb-3">
+                                <label for="id_password" class="form-label small fw-semibold text-muted">Password</label>
+                                <input type="password" name="password" id="id_password" class="form-control"
+                                       autocomplete="current-password" required placeholder="Enter your password">
+                            </div>
+                            <input type="hidden" name="next" value="{{ next }}">
+                            <button type="submit" class="btn btn-ad-primary btn-pill w-100 py-2 mt-2">
+                                <i class="bi bi-box-arrow-in-right me-1"></i>Sign In
+                            </button>
+                        </form>
+
+                        <hr class="my-4">
+                        <p class="text-center small text-muted mb-0">
+                            New customer? <a href="{% url 'customers:register' %}" class="fw-semibold text-teal text-decoration-none">Create an account</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

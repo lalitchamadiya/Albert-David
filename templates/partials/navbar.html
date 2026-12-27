@@ -1,0 +1,141 @@
+<nav class="navbar navbar-expand-lg navbar-ad sticky-top" aria-label="Primary navigation">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2 me-lg-4" href="{% url 'core:home' %}">
+            <span class="brand-mark" aria-hidden="true">AD</span>
+            <span class="navbar-brand-text">
+                <strong>Albert David</strong>
+                <small>Pharma Info &amp; Management</small>
+            </span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#primaryNav"
+                aria-controls="primaryNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="primaryNav">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-lg-1">
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.namespace == 'core' and request.resolver_match.url_name == 'home' %}active{% endif %}"
+                       href="{% url 'core:home' %}">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.namespace == 'core' and request.resolver_match.url_name == 'about' %}active{% endif %}"
+                       href="{% url 'core:about' %}">About</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.namespace == 'products' %}active{% endif %}"
+                       href="{% url 'products:list' %}">Products</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.namespace == 'services' %}active{% endif %}"
+                       href="{% url 'services:list' %}">Services</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.namespace == 'distributors' %}active{% endif %}"
+                       href="{% url 'distributors:info' %}">Distributors</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.namespace == 'enquiries' %}active{% endif %}"
+                       href="{% url 'enquiries:create' %}">Enquiries</a>
+                </li>
+
+                {% if user.is_authenticated and user.is_staff %}
+                <li class="nav-item dropdown nav-hover-dropdown">
+                    <a class="nav-link dropdown-toggle d-inline-flex align-items-center gap-1 {% if request.resolver_match.namespace == 'administration' %}active{% endif %}"
+                       href="{% url 'administration:dashboard' %}" id="adminNavDropdown" role="button"
+                       data-bs-toggle="dropdown" aria-expanded="false">
+                        Admin Panel
+                    </a>
+                    <div class="dropdown-menu nav-dropdown-menu shadow-lg" aria-labelledby="adminNavDropdown">
+                        <div class="dropdown-header user-menu-section">Administration</div>
+                        <a class="dropdown-item" href="{% url 'administration:dashboard' %}">
+                            <i class="bi bi-speedometer2"></i><span>Admin Dashboard</span>
+                        </a>
+                        <a class="dropdown-item" href="{% url 'administration:products' %}">
+                            <i class="bi bi-capsule"></i><span>Manage Products</span>
+                        </a>
+                        <a class="dropdown-item" href="{% url 'administration:services' %}">
+                            <i class="bi bi-heart-pulse"></i><span>Manage Services</span>
+                        </a>
+                        <a class="dropdown-item" href="{% url 'administration:activities' %}">
+                            <i class="bi bi-newspaper"></i><span>Manage Activities</span>
+                        </a>
+                        <a class="dropdown-item" href="{% url 'administration:distributors' %}">
+                            <i class="bi bi-building"></i><span>Manage Distributors</span>
+                        </a>
+                        <a class="dropdown-item" href="{% url 'administration:customers' %}">
+                            <i class="bi bi-people"></i><span>Customer Records</span>
+                        </a>
+                        <a class="dropdown-item" href="{% url 'administration:enquiries' %}">
+                            <i class="bi bi-inbox"></i><span>Manage Enquiries</span>
+                        </a>
+                        <div class="dropdown-divider my-2"></div>
+                        <a class="dropdown-item" href="{% url 'admin:index' %}">
+                            <i class="bi bi-shield-lock"></i><span>Django Admin</span>
+                        </a>
+                    </div>
+                </li>
+                {% endif %}
+            </ul>
+
+            <div class="d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-2 pt-2 pt-lg-0">
+                {% if user.is_authenticated %}
+                    <div class="dropdown user-menu-dropdown">
+                        <button class="btn user-menu-trigger btn-pill d-inline-flex align-items-center gap-2 w-100 w-lg-auto justify-content-between justify-content-lg-start"
+                                type="button" id="userMenuDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                            <span class="user-avatar" aria-hidden="true">{{ user.first_name|default:user.username|slice:":1"|upper }}</span>
+                            <span class="fw-semibold">{{ user.first_name|default:user.username }}</span>
+                            <i class="bi bi-chevron-down small user-menu-chevron"></i>
+                        </button>
+
+                        <div class="dropdown-menu dropdown-menu-end user-dropdown-menu shadow-lg" aria-labelledby="userMenuDropdown">
+                            <div class="user-dropdown-header">
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="user-avatar user-avatar-lg" aria-hidden="true">{{ user.first_name|default:user.username|slice:":1"|upper }}</span>
+                                    <div class="min-w-0">
+                                        <div class="fw-bold text-truncate user-dropdown-name">{{ user.get_full_name|default:user.username }}</div>
+                                        {% if user.email %}
+                                        <div class="small text-muted text-truncate">{{ user.email }}</div>
+                                        {% endif %}
+                                        <span class="badge mt-1 {% if user.is_staff %}badge-soft-teal{% else %}badge-soft-navy{% endif %}" style="font-size:0.68rem;">
+                                            {% if user.is_staff %}Administrator{% else %}Member{% endif %}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="dropdown-header user-menu-section">Profile</div>
+                            <a class="dropdown-item" href="{% url 'customers:portal' %}">
+                                <i class="bi bi-person-badge"></i><span>My Profile &amp; Enquiries</span>
+                            </a>
+                            <a class="dropdown-item" href="{% url 'enquiries:create' %}">
+                                <i class="bi bi-chat-left-text"></i><span>Submit Enquiry</span>
+                            </a>
+                            {% if user.is_staff or user.distributor_profile and user.distributor_profile.status == 'approved' %}
+                            <a class="dropdown-item" href="{% url 'distributors:portal' %}">
+                                <i class="bi bi-truck"></i><span>Distributor Portal</span>
+                            </a>
+                            {% endif %}
+
+                            <div class="dropdown-divider my-2"></div>
+                            <form method="post" action="{% url 'logout' %}" class="px-2 pb-1">
+                                {% csrf_token %}
+                                <button type="submit" class="dropdown-item user-menu-logout rounded-3 w-100">
+                                    <i class="bi bi-box-arrow-right"></i><span>Logout</span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                {% else %}
+                    <a href="{% url 'login' %}" class="btn btn-outline-secondary btn-sm btn-pill px-3">
+                        Sign In
+                    </a>
+                    <a href="{% url 'customers:register' %}" class="btn btn-ad-teal btn-sm btn-pill px-3">
+                        Get Started <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</nav>

@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+
+{% block title %}Administration Dashboard | Albert David PIMS{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+            <div>
+                <span class="section-pill mb-2"><i class="bi bi-speedometer2"></i> Control Console</span>
+                <h1 class="display-6 fw-bold mb-1">Administration Dashboard</h1>
+                <p class="mb-0 text-white-50">Overview of products, services, enquiries, distributors, customers, and site content.</p>
+            </div>
+            <a href="{% url 'admin:index' %}" class="btn btn-ad-teal btn-pill px-4">
+                <i class="bi bi-shield-lock me-1"></i>Open Django Admin
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        {% include "administration/_nav.html" %}
+        <!-- Metrics -->
+        <div class="row g-3 mb-4">
+            <div class="col-6 col-lg-3">
+                <div class="stat-tile h-100">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <span class="small fw-semibold text-muted">Active Products</span>
+                        <span class="icon-box" style="width:36px;height:36px;font-size:1rem;border-radius:10px;"><i class="bi bi-capsule"></i></span>
+                    </div>
+                    <div class="stat-number">{{ metrics.active_products }}</div>
+                    <div class="small text-muted mt-1">{{ metrics.categories }} categories</div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-tile h-100">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <span class="small fw-semibold text-muted">New Enquiries</span>
+                        <span class="icon-box icon-box-sky" style="width:36px;height:36px;font-size:1rem;border-radius:10px;"><i class="bi bi-chat-left-text"></i></span>
+                    </div>
+                    <div class="stat-number text-teal">{{ metrics.enquiries_new }}</div>
+                    <div class="small text-muted mt-1">{{ metrics.enquiries_total }} total</div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-tile h-100">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <span class="small fw-semibold text-muted">Distributors</span>
+                        <span class="icon-box icon-box-navy" style="width:36px;height:36px;font-size:1rem;border-radius:10px;"><i class="bi bi-truck"></i></span>
+                    </div>
+                    <div class="stat-number">{{ metrics.distributors_approved }}</div>
+                    <div class="small text-muted mt-1">{{ metrics.distributors }} registered</div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-tile h-100">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <span class="small fw-semibold text-muted">Customers</span>
+                        <span class="icon-box" style="width:36px;height:36px;font-size:1rem;border-radius:10px;"><i class="bi bi-people"></i></span>
+                    </div>
+                    <div class="stat-number">{{ metrics.customers }}</div>
+                    <div class="small text-muted mt-1">{{ metrics.activities }} activities</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- Recent Enquiries -->
+            <div class="col-lg-8">
+                <div class="card-ad overflow-hidden">
+                    <div class="p-4 border-bottom d-flex justify-content-between align-items-center">
+                        <h2 class="h5 fw-bold mb-0">Recent Enquiries</h2>
+                        <a href="{% url 'administration:enquiries' %}" class="link-arrow">Manage all <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover table-ad mb-0 align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Sender</th>
+                                    <th>Subject</th>
+                                    <th>Status</th>
+                                    <th>Update</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for enquiry in recent_enquiries %}
+                                <tr>
+                                    <td>
+                                        <div class="fw-semibold small">{{ enquiry.full_name }}</div>
+                                        <div class="text-muted" style="font-size:0.78rem;">{{ enquiry.email }}</div>
+                                    </td>
+                                    <td>
+                                        <a href="{% url 'administration:enquiry_detail' enquiry.pk %}" class="small fw-semibold text-decoration-none">{{ enquiry.subject }}</a>
+                                        <div class="text-muted" style="font-size:0.76rem;">{{ enquiry.get_enquiry_type_display }}</div>
+                                    </td>
+                                    <td>
+                                        {% if enquiry.status == 'resolved' %}
+                                            <span class="badge badge-soft-green">Resolved</span>
+                                        {% elif enquiry.status == 'in_review' %}
+                                            <span class="badge badge-soft-amber">In Review</span>
+                                        {% else %}
+                                            <span class="badge badge-soft-navy">New</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <form method="post" action="{% url 'administration:update_enquiry_status' enquiry.pk %}" class="d-flex gap-1">
+                                            {% csrf_token %}
+                                            <select name="status" class="form-select form-select-sm" style="min-width:110px;">
+                                                {% for val, label in status_choices %}
+                                                <option value="{{ val }}" {% if enquiry.status == val %}selected{% endif %}>{{ label }}</option>
+                                                {% endfor %}
+                                            </select>
+                                            <button type="submit" class="btn btn-sm btn-ad-primary btn-pill px-3">Save</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="4" class="text-center text-muted py-5">No enquiries received yet.</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Management -->
+            <div class="col-lg-4">
+                <div class="card-ad p-4 mb-4">
+                    <h2 class="h6 fw-bold mb-3">Quick Content Management</h2>
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'administration:product_add' %}" class="btn btn-outline-secondary btn-sm text-start py-2">
+                            <i class="bi bi-capsule me-2 text-teal"></i>Add Pharmaceutical Product
+                        </a>
+                        <a href="{% url 'administration:service_add' %}" class="btn btn-outline-secondary btn-sm text-start py-2">
+                            <i class="bi bi-heart-pulse me-2 text-teal"></i>Add Healthcare Service
+                        </a>
+                        <a href="{% url 'administration:activity_add' %}" class="btn btn-outline-secondary btn-sm text-start py-2">
+                            <i class="bi bi-newspaper me-2 text-teal"></i>Post Company Activity
+                        </a>
+                        <a href="{% url 'administration:distributors' %}" class="btn btn-outline-secondary btn-sm text-start py-2">
+                            <i class="bi bi-truck me-2 text-teal"></i>Manage Distributors
+                        </a>
+                        <a href="{% url 'administration:customers' %}" class="btn btn-outline-secondary btn-sm text-start py-2">
+                            <i class="bi bi-people me-2 text-teal"></i>View Customer Records
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card-ad p-4">
+                    <h2 class="h6 fw-bold mb-3">Distributors Snapshot</h2>
+                    <div class="d-flex flex-column gap-2">
+                        {% for dist in distributors %}
+                        <div class="d-flex justify-content-between align-items-center border-bottom pb-2">
+                            <div>
+                                <div class="small fw-semibold">{{ dist.company_name }}</div>
+                                <div class="text-muted" style="font-size:0.75rem;">{{ dist.city }}, {{ dist.region }}</div>
+                            </div>
+                            <span class="badge {% if dist.status == 'approved' %}badge-soft-green{% elif dist.status == 'pending' %}badge-soft-amber{% else %}badge-soft-red{% endif %}">
+                                {{ dist.get_status_display }}
+                            </span>
+                        </div>
+                        {% empty %}
+                        <p class="small text-muted mb-0">No distributors recorded yet.</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

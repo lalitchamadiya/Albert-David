@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Healthcare Services | Albert David PIMS{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1 class="h2 fw-bold mb-1">Healthcare Services</h1>
+        <p class="mb-0 text-white-50">Supporting hospitals, clinicians, and partners with trusted pharmaceutical services.</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="d-flex flex-wrap gap-2 mb-4">
+            <a href="{% url 'services:list' %}"
+               class="btn btn-sm {% if not selected_type %}btn-ad-primary{% else %}btn-outline-secondary{% endif %}">All Services</a>
+            {% for value, label in service_types %}
+            <a href="{% url 'services:list' %}?type={{ value }}"
+               class="btn btn-sm {% if selected_type == value %}btn-ad-primary{% else %}btn-outline-secondary{% endif %}">
+                {{ label }}
+            </a>
+            {% endfor %}
+        </div>
+
+        <div class="row g-4">
+            {% for service in services %}
+            <div class="col-md-6">
+                <div class="card-ad card-ad-hover p-4 h-100 d-flex flex-column">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="icon-box flex-shrink-0"><i class="bi {{ service.icon|default:'bi-heart-pulse' }}"></i></div>
+                        <div>
+                            <span class="badge badge-soft-teal mb-1">{{ service.get_service_type_display }}</span>
+                            <h2 class="h5 fw-bold mb-0">{{ service.title }}</h2>
+                        </div>
+                    </div>
+                    <p class="text-muted small mb-3">{{ service.short_description }}</p>
+                    <a href="{% url 'services:detail' service.slug %}" class="btn btn-sm btn-outline-secondary mt-auto align-self-start">
+                        Learn More <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12">
+                <div class="card-ad p-5 text-center text-muted">
+                    No healthcare services found for this filter.
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}
+

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Company Activities | Albert David PIMS{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1 class="h2 fw-bold mb-1">Company Activities</h1>
+        <p class="mb-0 text-white-50">Latest news, healthcare events, research milestones, and outreach initiatives.</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="d-flex flex-wrap gap-2 mb-4">
+            <a href="{% url 'core:activities' %}"
+               class="btn btn-sm {% if not selected_category %}btn-ad-primary{% else %}btn-outline-secondary{% endif %}">All</a>
+            {% for value, label in categories %}
+            <a href="{% url 'core:activities' %}?category={{ value }}"
+               class="btn btn-sm {% if selected_category == value %}btn-ad-primary{% else %}btn-outline-secondary{% endif %}">
+                {{ label }}
+            </a>
+            {% endfor %}
+        </div>
+
+        <div class="row g-4">
+            {% for activity in activities %}
+            <div class="col-md-6 col-lg-4">
+                <article class="card-ad card-ad-hover h-100 d-flex flex-column">
+                    {% if activity.image %}
+                        <img src="{{ activity.image.url }}" alt="{{ activity.title }}" class="media-thumb">
+                    {% else %}
+                        <div class="media-placeholder"><i class="bi bi-newspaper"></i></div>
+                    {% endif %}
+                    <div class="p-4 d-flex flex-column flex-grow-1">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge badge-soft-teal">{{ activity.get_category_display }}</span>
+                            <small class="text-muted">{{ activity.event_date|date:"d M Y" }}</small>
+                        </div>
+                        <h2 class="h5 fw-bold mb-2">{{ activity.title }}</h2>
+                        <p class="small text-muted mb-3">{{ activity.summary }}</p>
+                        <a href="{% url 'core:activity_detail' activity.slug %}" class="btn btn-sm btn-outline-secondary mt-auto align-self-start">
+                            Read More
+                        </a>
+                    </div>
+                </article>
+            </div>
+            {% empty %}
+            <div class="col-12">
+                <div class="card-ad p-5 text-center text-muted">
+                    No activities found for the selected category.
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}
+

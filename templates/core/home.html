@@ -1,0 +1,321 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Albert David – Pharmaceutical Information &amp; Management System{% endblock %}
+
+{% block content %}
+<!-- Editorial Split Hero (Pure White + Royal Blue + Studio Pharma Visuals) -->
+<section class="hero-editorial">
+    <img src="{% static 'images/hero-dna.jpg' %}" alt="" aria-hidden="true" class="hero-dna-bg">
+
+    <div class="container position-relative" style="z-index:2;">
+        <h1 class="hero-headline mb-4">
+            Innovating Healthcare
+            <span class="hero-headline-indent">Enhancing Lives</span>
+        </h1>
+
+        <div class="row align-items-center g-4 g-lg-5 mt-1">
+            <div class="col-md-6 col-lg-6">
+                <img src="{% static 'images/hero-capsules.jpg' %}"
+                     alt="Pharmaceutical blue capsules"
+                     class="hero-capsules-img">
+            </div>
+
+            <div class="col-md-6 col-lg-5 offset-lg-1">
+                <div class="hero-caption-line"></div>
+                <p class="text-muted mb-4" style="max-width:380px;font-size:0.98rem;">
+                    Reliable pharmaceutical information, healthcare services, and centralized
+                    communication for customers, distributors, and administrators.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="{% url 'products:list' %}" class="btn btn-pharma-outline">
+                        Explore Our Products <i class="bi bi-arrow-right"></i>
+                    </a>
+                    <a href="{% url 'enquiries:create' %}" class="btn btn-ad-primary btn-pill px-4 py-2 d-inline-flex align-items-center gap-2">
+                        Submit Enquiry
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Open Typographic Stats Row -->
+<section class="stats-strip">
+    <div class="container">
+        <div class="row g-4 text-center text-md-start">
+            <div class="col-6 col-md-3">
+                <div class="stat-open-value">{{ stats.product_count }}+</div>
+                <div class="stat-open-label">Active Products</div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-open-value">{{ stats.category_count }}+</div>
+                <div class="stat-open-label">Therapeutic Categories</div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-open-value">{{ stats.service_count }}+</div>
+                <div class="stat-open-label">Healthcare Services</div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-open-value">{{ stats.activity_count }}+</div>
+                <div class="stat-open-label">Company Activities</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About Editorial Split Section -->
+<section class="py-5 bg-sky-soft border-bottom border-line">
+    <div class="container py-lg-4">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6 reveal">
+                <span class="section-pill">About</span>
+                <h2 class="section-title mb-3">
+                    Trusted Pharmaceutical Information &amp; Management Platform
+                </h2>
+                <p class="text-muted mb-4" style="max-width:520px;">
+                    Albert David provides a centralized digital platform for pharmaceutical formulations,
+                    healthcare services, and company activities. Customers explore product details and
+                    submit enquiries, distributors access authorized business records, and administrators
+                    manage content seamlessly.
+                </p>
+                <a href="{% url 'core:about' %}" class="btn btn-pharma-outline">
+                    Explore More <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+            <div class="col-lg-6 reveal">
+                <div class="editorial-image-frame">
+                    <img src="{% static 'images/about-molecules.jpg' %}" alt="Molecular pharmaceutical research visual">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Products Showcase Section -->
+<section class="py-5 bg-white">
+    <div class="container py-lg-3">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 gap-3 reveal">
+            <div>
+                <span class="section-pill">Products</span>
+                <h2 class="section-title mb-0">Get to know our products</h2>
+            </div>
+            <a href="{% url 'products:list' %}" class="btn btn-pharma-outline align-self-start align-self-md-auto">
+                View All Products <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="row g-4">
+            {% for product in featured_products %}
+            <div class="col-md-6 col-lg-4 reveal">
+                <a href="{% url 'products:detail' product.slug %}" class="text-decoration-none">
+                    <article class="product-showcase-card">
+                        <div class="product-showcase-visual">
+                            {% if product.image %}
+                                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                            {% else %}
+                                <span class="visual-icon">
+                                    <i class="bi {{ product.category.icon|default:'bi-capsule' }}"></i>
+                                </span>
+                            {% endif %}
+                            <span class="product-showcase-pill">{{ product.category.name }}</span>
+                            <span class="product-showcase-arrow" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>
+                        </div>
+                        <div class="p-4 bg-white flex-grow-1 d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
+                                <span class="small text-muted fw-semibold">{{ product.code }}</span>
+                                <span class="badge {% if product.is_prescription_only %}badge-soft-amber{% else %}badge-soft-green{% endif %}">
+                                    {% if product.is_prescription_only %}Rx{% else %}OTC{% endif %}
+                                </span>
+                            </div>
+                            <h3 class="h5 fw-bold mb-1">{{ product.name }}</h3>
+                            <p class="small text-muted mb-0">{{ product.composition|truncatechars:85 }}</p>
+                        </div>
+                    </article>
+                </a>
+            </div>
+            {% empty %}
+            <div class="col-12">
+                <div class="card-ad p-5 text-center text-muted">
+                    No pharmaceutical products are published yet.
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Healthcare Services -->
+<section class="py-5 bg-sky-soft border-top border-bottom border-line">
+    <div class="container py-lg-3">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 gap-3 reveal">
+            <div>
+                <span class="section-pill">Services</span>
+                <h2 class="section-title mb-0">What Matters Most</h2>
+            </div>
+            <a href="{% url 'services:list' %}" class="btn btn-pharma-outline align-self-start align-self-md-auto">
+                All Services <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="row g-4">
+            {% for service in featured_services %}
+            <div class="col-md-6 col-lg-3 reveal">
+                <a href="{% url 'services:detail' service.slug %}" class="card-ad card-ad-hover p-4 h-100 d-flex flex-column text-decoration-none text-reset">
+                    <div class="d-flex justify-content-between align-items-start mb-4">
+                        <div class="icon-box"><i class="bi {{ service.icon|default:'bi-heart-pulse' }}"></i></div>
+                        <span class="small fw-semibold text-muted">0{{ forloop.counter }}</span>
+                    </div>
+                    <h3 class="h6 fw-bold mb-2">{{ service.title }}</h3>
+                    <p class="small text-muted mb-3">{{ service.short_description }}</p>
+                    <span class="link-arrow mt-auto">Learn More <i class="bi bi-arrow-right"></i></span>
+                </a>
+            </div>
+            {% empty %}
+            <div class="col-12">
+                <div class="card-ad p-4 text-center text-muted small">No healthcare services listed yet.</div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Section ("We've Got Answers!") -->
+<section class="py-5 bg-white">
+    <div class="container py-lg-3">
+        <div class="row g-5">
+            <div class="col-lg-4 reveal">
+                <span class="section-pill">FAQ</span>
+                <h2 class="section-title mb-3">We've Got Answers!</h2>
+                <p class="text-muted small mb-4">
+                    Quick answers about our pharmaceutical catalog, enquiry workflow, and partner access.
+                </p>
+                <a href="{% url 'enquiries:create' %}" class="btn btn-pharma-outline">
+                    Ask a Question <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+            <div class="col-lg-8 reveal">
+                <div class="accordion accordion-pharma" id="pharmaFaq">
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1">
+                                What types of pharmaceutical products are listed on this platform?
+                            </button>
+                        </h3>
+                        <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#pharmaFaq">
+                            <div class="accordion-body">
+                                Our catalog includes IV fluids &amp; parenterals, anti-infectives, gastroenterology formulations,
+                                and nutraceuticals across tablet, capsule, injection, syrup, and drop dosage forms.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">
+                                How can I submit a product or distributor enquiry?
+                            </button>
+                        </h3>
+                        <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#pharmaFaq">
+                            <div class="accordion-body">
+                                Use the online Enquiries page to select an enquiry type and optional product reference.
+                                Signed-in customers can track status updates directly from their profile portal.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">
+                                Who can access the Distributor Portal?
+                            </button>
+                        </h3>
+                        <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#pharmaFaq">
+                            <div class="accordion-body">
+                                Approved distribution partners verified by our administration team (and platform administrators)
+                                can sign in to view the authorized product reference sheet.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">
+                                How are product records and company activities kept up to date?
+                            </button>
+                        </h3>
+                        <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#pharmaFaq">
+                            <div class="accordion-body">
+                                Administrators manage products, healthcare services, company activities, distributor approvals,
+                                and incoming enquiries through the centralized Admin Panel.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Company Activities / Insights -->
+<section class="py-5 bg-sky-soft border-top border-line">
+    <div class="container py-lg-2">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 gap-3 reveal">
+            <div>
+                <span class="section-pill">Activities</span>
+                <h2 class="section-title mb-0">Company Updates &amp; Milestones</h2>
+            </div>
+            <a href="{% url 'core:activities' %}" class="btn btn-pharma-outline align-self-start align-self-md-auto">
+                View All <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="row g-4">
+            {% for activity in recent_activities %}
+            <div class="col-md-4 reveal">
+                <a href="{% url 'core:activity_detail' activity.slug %}" class="card-ad card-ad-hover h-100 d-flex flex-column overflow-hidden text-decoration-none text-reset">
+                    {% if activity.image %}
+                        <img src="{{ activity.image.url }}" alt="{{ activity.title }}" class="media-thumb">
+                    {% else %}
+                        <div class="media-placeholder" style="height:175px;">
+                            <i class="bi bi-newspaper"></i>
+                        </div>
+                    {% endif %}
+                    <div class="p-4 d-flex flex-column flex-grow-1">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge badge-soft-teal">{{ activity.get_category_display }}</span>
+                            <small class="text-muted">{{ activity.event_date|date:"d M Y" }}</small>
+                        </div>
+                        <h3 class="h6 fw-bold mb-2">{{ activity.title }}</h3>
+                        <p class="small text-muted mb-3">{{ activity.summary }}</p>
+                        <span class="link-arrow mt-auto">Read More <i class="bi bi-arrow-right"></i></span>
+                    </div>
+                </a>
+            </div>
+            {% empty %}
+            <div class="col-12">
+                <div class="card-ad p-4 text-center text-muted small">No company activities posted yet.</div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Bottom Royal Blue CTA -->
+<section class="py-5 bg-white">
+    <div class="container reveal">
+        <div class="cta-banner">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-8">
+                    <h2 class="h2 fw-bold mb-2">Need product details or partnership information?</h2>
+                    <p class="text-white-50 mb-0">
+                        Submit an enquiry in under a minute and track responses directly through the platform.
+                    </p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <a href="{% url 'enquiries:create' %}" class="btn btn-pharma-outline">
+                        Submit Enquiry <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

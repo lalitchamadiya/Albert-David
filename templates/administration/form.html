@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }} | Administration | Albert David PIMS{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+            <div>
+                <h1 class="display-6 fw-bold mb-1">{{ page_title }}</h1>
+                {% if page_subtitle %}<p class="mb-0 text-white-50">{{ page_subtitle }}</p>{% endif %}
+            </div>
+            <a href="{{ back_url }}" class="btn btn-glass-light btn-pill px-4">
+                <i class="bi bi-arrow-left me-1"></i>{{ back_label|default:"Back" }}
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        {% include "administration/_nav.html" %}
+
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+                <div class="card-ad p-4 p-md-5">
+                    <form method="post" enctype="multipart/form-data" novalidate>
+                        {% csrf_token %}
+
+                        {% if form.non_field_errors %}
+                        <div class="alert alert-danger small mb-4">{{ form.non_field_errors }}</div>
+                        {% endif %}
+
+                        <div class="row g-3">
+                            {% for field in form %}
+                                {% if field.field.widget.input_type == "checkbox" %}
+                                <div class="col-md-4">
+                                    <div class="form-check form-switch p-3 ps-5 rounded-3 border bg-light bg-opacity-50 h-100 d-flex align-items-center">
+                                        {{ field }}
+                                        <label for="{{ field.id_for_label }}" class="form-check-label fw-semibold small ms-2">
+                                            {{ field.label }}
+                                        </label>
+                                    </div>
+                                    {% if field.errors %}<div class="text-danger small mt-1">{{ field.errors|join:", " }}</div>{% endif %}
+                                </div>
+                                {% else %}
+                                <div class="col-12 {% if field.name in 'code,category,dosage_form,strength,pack_size,service_type,icon,display_order,event_date,contact_person,email,phone,license_number,region,city,state,status' %}col-md-6{% endif %}">
+                                    <label for="{{ field.id_for_label }}" class="form-label small fw-semibold text-muted mb-1">
+                                        {{ field.label }}{% if field.field.required %} <span class="text-danger">*</span>{% endif %}
+                                    </label>
+                                    {{ field }}
+                                    {% if field.help_text %}
+                                    <div class="form-text small">{{ field.help_text }}</div>
+                                    {% endif %}
+                                    {% if field.errors %}
+                                    <div class="text-danger small mt-1">{{ field.errors|join:", " }}</div>
+                                    {% endif %}
+                                </div>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+
+                        {% if object and object.image %}
+                        <div class="mt-4 p-3 rounded-3 border bg-light d-flex align-items-center gap-3">
+                            <img src="{{ object.image.url }}" alt="Current image" style="width:72px;height:72px;object-fit:cover;border-radius:10px;">
+                            <div class="small text-muted">Current uploaded image. Upload a new file above to replace it.</div>
+                        </div>
+                        {% endif %}
+
+                        <div class="d-flex flex-wrap gap-2 mt-4 pt-3 border-top">
+                            <button type="submit" class="btn btn-ad-teal btn-pill px-4">
+                                <i class="bi bi-check2-circle me-1"></i>{{ submit_label|default:"Save" }}
+                            </button>
+                            <a href="{{ back_url }}" class="btn btn-outline-secondary btn-pill px-4">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+

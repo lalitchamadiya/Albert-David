@@ -1,0 +1,31 @@
+<div class="d-flex flex-wrap gap-2 mb-4 pb-2 border-bottom">
+    <a href="{% url 'administration:dashboard' %}"
+       class="btn btn-sm btn-pill px-3 {% if active_tab == 'dashboard' %}btn-ad-primary{% else %}btn-outline-secondary{% endif %}">
+        <i class="bi bi-speedometer2 me-1"></i>Overview
+    </a>
+    <a href="{% url 'administration:products' %}"
+       class="btn btn-sm btn-pill px-3 {% if active_tab == 'products' %}btn-ad-primary{% else %}btn-outline-secondary{% endif %}">
+        <i class="bi bi-capsule me-1"></i>Products
+    </a>
+    <a href="{% url 'administration:services' %}"
+       class="btn btn-sm btn-pill px-3 {% if active_tab == 'services' %}btn-ad-primary{% else %}btn-outline-secondary{% endif %}">
+        <i class="bi bi-heart-pulse me-1"></i>Services
+    </a>
+    <a href="{% url 'administration:activities' %}"
+       class="btn btn-sm btn-pill px-3 {% if active_tab == 'activities' %}btn-ad-primary{% else %}btn-outline-secondary{% endif %}">
+        <i class="bi bi-newspaper me-1"></i>Activities
+    </a>
+    <a href="{% url 'administration:distributors' %}"
+       class="btn btn-sm btn-pill px-3 {% if active_tab == 'distributors' %}btn-ad-primary{% else %}btn-outline-secondary{% endif %}">
+        <i class="bi bi-truck me-1"></i>Distributors
+    </a>
+    <a href="{% url 'administration:customers' %}"
+       class="btn btn-sm btn-pill px-3 {% if active_tab == 'customers' %}btn-ad-primary{% else %}btn-outline-secondary{% endif %}">
+        <i class="bi bi-people me-1"></i>Customers
+    </a>
+    <a href="{% url 'administration:enquiries' %}"
+       class="btn btn-sm btn-pill px-3 {% if active_tab == 'enquiries' %}btn-ad-primary{% else %}btn-outline-secondary{% endif %}">
+        <i class="bi bi-chat-left-text me-1"></i>Enquiries
+    </a>
+</div>
+

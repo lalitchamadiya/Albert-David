@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Activities | Administration | Albert David PIMS{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+            <div>
+                <h1 class="display-6 fw-bold mb-1">Manage Company Activities</h1>
+                <p class="mb-0 text-white-50">Post news, healthcare events, research milestones, and outreach initiatives.</p>
+            </div>
+            <a href="{% url 'administration:activity_add' %}" class="btn btn-ad-teal btn-pill px-4">
+                <i class="bi bi-plus-lg me-1"></i>Post Activity
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        {% include "administration/_nav.html" %}
+
+        <div class="card-ad overflow-hidden">
+            <div class="table-responsive">
+                <table class="table table-hover table-ad mb-0 align-middle">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>Status</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for activity in activities %}
+                        <tr>
+                            <td class="small text-muted fw-medium">{{ activity.event_date|date:"d M Y" }}</td>
+                            <td>
+                                <a href="{% url 'core:activity_detail' activity.slug %}" class="fw-semibold text-decoration-none" target="_blank">{{ activity.title }}</a>
+                                <div class="small text-muted">{{ activity.summary|truncatechars:70 }}</div>
+                            </td>
+                            <td><span class="badge badge-soft-teal">{{ activity.get_category_display }}</span></td>
+                            <td>
+                                {% if activity.is_published %}
+                                    <span class="badge badge-soft-green">Published</span>
+                                {% else %}
+                                    <span class="badge badge-soft-amber">Draft</span>
+                                {% endif %}
+                                {% if activity.is_featured %}
+                                    <span class="badge badge-soft-navy ms-1">Featured</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-end">
+                                <div class="d-inline-flex gap-1">
+                                    <a href="{% url 'administration:activity_edit' activity.pk %}" class="btn btn-sm btn-outline-secondary btn-pill px-3">Edit</a>
+                                    <form method="post" action="{% url 'administration:activity_delete' activity.pk %}" onsubmit="return confirm('Delete {{ activity.title|escapejs }}?');">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn btn-sm btn-outline-danger btn-pill px-3">Delete</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="5" class="text-center text-muted py-5">No company activities posted yet.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+

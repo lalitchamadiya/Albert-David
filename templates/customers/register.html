@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}Create Customer Account | Albert David PIMS{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-9 col-xl-8">
+            <div class="auth-card">
+                <div class="row g-0">
+                    <div class="col-lg-4 auth-side-panel p-4 d-none d-lg-flex">
+                        <div>
+                            <div class="d-flex align-items-center gap-2 mb-4">
+                                <span class="brand-mark" aria-hidden="true">AD</span>
+                                <span class="fw-bold fs-5" style="font-family:'Plus Jakarta Sans',sans-serif;">Albert David</span>
+                            </div>
+                            <h2 class="h3 fw-bold mb-3">Join the platform</h2>
+                            <p class="small text-white-50 mb-4">
+                                Create a customer account to manage your profile and track pharmaceutical enquiries in real time.
+                            </p>
+                            <ul class="list-unstyled small d-flex flex-column gap-2 text-white-75">
+                                <li><i class="bi bi-check2-circle text-info me-2"></i>Fast enquiry submission</li>
+                                <li><i class="bi bi-check2-circle text-info me-2"></i>Live status tracking</li>
+                                <li><i class="bi bi-check2-circle text-info me-2"></i>Centralized profile details</li>
+                            </ul>
+                        </div>
+                        <div class="pt-4 border-top border-light border-opacity-15 small text-white-50">
+                            Safe &amp; private customer records
+                        </div>
+                    </div>
+
+                    <div class="col-lg-8 p-4 bg-white">
+                        <div class="mb-3">
+                            <h1 class="h4 fw-bold mb-1">Create Customer Account</h1>
+                            <p class="text-muted small mb-0">Fill in your details below to get started.</p>
+                        </div>
+
+                        <form method="post" novalidate>
+                            {% csrf_token %}
+                            {% if form.non_field_errors %}
+                            <div class="alert alert-danger small">{{ form.non_field_errors }}</div>
+                            {% endif %}
+
+                            <div class="row g-2">
+                                <div class="col-md-6">
+                                    <label for="{{ form.first_name.id_for_label }}" class="form-label small fw-semibold text-muted">First Name *</label>
+                                    {{ form.first_name }}
+                                    {% if form.first_name.errors %}<div class="text-danger small mt-1">{{ form.first_name.errors|join:", " }}</div>{% endif %}
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="{{ form.last_name.id_for_label }}" class="form-label small fw-semibold text-muted">Last Name</label>
+                                    {{ form.last_name }}
+                                    {% if form.last_name.errors %}<div class="text-danger small mt-1">{{ form.last_name.errors|join:", " }}</div>{% endif %}
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="{{ form.username.id_for_label }}" class="form-label small fw-semibold text-muted">Username *</label>
+                                    {{ form.username }}
+                                    {% if form.username.errors %}<div class="text-danger small mt-1">{{ form.username.errors|join:", " }}</div>{% endif %}
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="{{ form.email.id_for_label }}" class="form-label small fw-semibold text-muted">Email *</label>
+                                    {{ form.email }}
+                                    {% if form.email.errors %}<div class="text-danger small mt-1">{{ form.email.errors|join:", " }}</div>{% endif %}
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="{{ form.phone.id_for_label }}" class="form-label small fw-semibold text-muted">Phone</label>
+                                    {{ form.phone }}
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="{{ form.organization.id_for_label }}" class="form-label small fw-semibold text-muted">Organization</label>
+                                    {{ form.organization }}
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="{{ form.password1.id_for_label }}" class="form-label small fw-semibold text-muted">Password *</label>
+                                    {{ form.password1 }}
+                                    {% if form.password1.errors %}<div class="text-danger small mt-1">{{ form.password1.errors|join:", " }}</div>{% endif %}
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="{{ form.password2.id_for_label }}" class="form-label small fw-semibold text-muted">Confirm Password *</label>
+                                    {{ form.password2 }}
+                                    {% if form.password2.errors %}<div class="text-danger small mt-1">{{ form.password2.errors|join:", " }}</div>{% endif %}
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-ad-teal btn-sm btn-pill w-100 py-2 mt-3">Create Account</button>
+                        </form>
+
+                        <hr class="my-3">
+                        <p class="text-center small text-muted mb-0">
+                            Already registered? <a href="{% url 'login' %}" class="fw-semibold text-teal text-decoration-none">Sign in</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

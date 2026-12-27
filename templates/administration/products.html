@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Products | Administration | Albert David PIMS{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+            <div>
+                <h1 class="display-6 fw-bold mb-1">Manage Products</h1>
+                <p class="mb-0 text-white-50">Add, edit, search, or remove pharmaceutical products in the catalog.</p>
+            </div>
+            <a href="{% url 'administration:product_add' %}" class="btn btn-ad-teal btn-pill px-4">
+                <i class="bi bi-plus-lg me-1"></i>Add Product
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        {% include "administration/_nav.html" %}
+
+        <form method="get" class="card-ad p-3 mb-4">
+            <div class="row g-2 align-items-end">
+                <div class="col-md-6">
+                    <label for="prod-q" class="form-label small fw-semibold text-muted mb-1">Search</label>
+                    <input type="text" id="prod-q" name="q" value="{{ query }}" class="form-control form-control-sm"
+                           placeholder="Name, SKU code, or composition...">
+                </div>
+                <div class="col-md-4">
+                    <label for="prod-cat" class="form-label small fw-semibold text-muted mb-1">Category</label>
+                    <select id="prod-cat" name="category" class="form-select form-select-sm">
+                        <option value="">All Categories</option>
+                        {% for cat in categories %}
+                        <option value="{{ cat.pk }}" {% if selected_category == cat.pk|stringformat:"s" %}selected{% endif %}>{{ cat.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-2 d-flex gap-2">
+                    <button type="submit" class="btn btn-sm btn-ad-primary btn-pill flex-grow-1">Filter</button>
+                    <a href="{% url 'administration:products' %}" class="btn btn-sm btn-outline-secondary btn-pill" title="Reset"><i class="bi bi-arrow-counterclockwise"></i></a>
+                </div>
+            </div>
+        </form>
+
+        <div class="card-ad overflow-hidden">
+            <div class="table-responsive">
+                <table class="table table-hover table-ad mb-0 align-middle">
+                    <thead>
+                        <tr>
+                            <th>Code</th>
+                            <th>Product</th>
+                            <th>Category</th>
+                            <th>Form</th>
+                            <th>Type</th>
+                            <th>Status</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for product in products %}
+                        <tr>
+                            <td class="small fw-semibold text-muted">{{ product.code }}</td>
+                            <td>
+                                <a href="{% url 'products:detail' product.slug %}" class="fw-semibold text-decoration-none" target="_blank">
+                                    {{ product.name }}
+                                </a>
+                                <div class="small text-muted">{{ product.composition|truncatechars:48 }}</div>
+                            </td>
+                            <td class="small">{{ product.category.name }}</td>
+                            <td class="small">{{ product.get_dosage_form_display }}</td>
+                            <td>
+                                {% if product.is_prescription_only %}
+                                    <span class="badge badge-soft-amber">Rx</span>
+                                {% else %}
+                                    <span class="badge badge-soft-green">OTC</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if product.is_active %}
+                                    <span class="badge badge-soft-teal">Active</span>
+                                {% else %}
+                                    <span class="badge badge-soft-red">Inactive</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-end">
+                                <div class="d-inline-flex gap-1">
+                                    <a href="{% url 'administration:product_edit' product.pk %}" class="btn btn-sm btn-outline-secondary btn-pill px-3">Edit</a>
+                                    <form method="post" action="{% url 'administration:product_delete' product.pk %}" onsubmit="return confirm('Delete {{ product.name|escapejs }}?');">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn btn-sm btn-outline-danger btn-pill px-3">Delete</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="7" class="text-center text-muted py-5">No products found.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
