@@ -5,19 +5,20 @@
 {% block content %}
 <section class="page-header">
     <div class="container">
-        <h1 class="h2 fw-bold mb-1">Healthcare Services</h1>
-        <p class="mb-0 text-white-50">Supporting hospitals, clinicians, and partners with trusted pharmaceutical services.</p>
+        <span class="section-pill mb-2">Capabilities</span>
+        <h1 class="display-6 fw-bold mb-1">Healthcare Services</h1>
+        <p class="mb-0">Supporting hospitals, clinicians, and partners with trusted pharmaceutical services.</p>
     </div>
 </section>
 
-<section class="py-5">
+<section class="py-5 bg-white">
     <div class="container">
         <div class="d-flex flex-wrap gap-2 mb-4">
             <a href="{% url 'services:list' %}"
-               class="btn btn-sm {% if not selected_type %}btn-ad-primary{% else %}btn-outline-secondary{% endif %}">All Services</a>
+               class="btn btn-sm btn-pill px-3 {% if not selected_type %}btn-ad-primary{% else %}btn-outline-secondary{% endif %}">All Services</a>
             {% for value, label in service_types %}
             <a href="{% url 'services:list' %}?type={{ value }}"
-               class="btn btn-sm {% if selected_type == value %}btn-ad-primary{% else %}btn-outline-secondary{% endif %}">
+               class="btn btn-sm btn-pill px-3 {% if selected_type == value %}btn-ad-primary{% else %}btn-outline-secondary{% endif %}">
                 {{ label }}
             </a>
             {% endfor %}
@@ -26,19 +27,20 @@
         <div class="row g-4">
             {% for service in services %}
             <div class="col-md-6">
-                <div class="card-ad card-ad-hover p-4 h-100 d-flex flex-column">
-                    <div class="d-flex align-items-center gap-3 mb-3">
-                        <div class="icon-box flex-shrink-0"><i class="bi {{ service.icon|default:'bi-heart-pulse' }}"></i></div>
-                        <div>
-                            <span class="badge badge-soft-teal mb-1">{{ service.get_service_type_display }}</span>
-                            <h2 class="h5 fw-bold mb-0">{{ service.title }}</h2>
+                <a href="{% url 'services:detail' service.slug %}" class="card-ad card-ad-hover p-4 h-100 d-flex flex-column text-decoration-none text-reset">
+                    <div class="d-flex align-items-start justify-content-between gap-3 mb-3">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="icon-box flex-shrink-0"><i class="bi {{ service.icon|default:'bi-heart-pulse' }}"></i></div>
+                            <div>
+                                <span class="badge badge-soft-teal mb-1">{{ service.get_service_type_display }}</span>
+                                <h2 class="h5 fw-bold mb-0">{{ service.title }}</h2>
+                            </div>
                         </div>
+                        <span class="small fw-semibold text-muted">0{{ forloop.counter }}</span>
                     </div>
                     <p class="text-muted small mb-3">{{ service.short_description }}</p>
-                    <a href="{% url 'services:detail' service.slug %}" class="btn btn-sm btn-outline-secondary mt-auto align-self-start">
-                        Learn More <i class="bi bi-arrow-right ms-1"></i>
-                    </a>
-                </div>
+                    <span class="link-arrow mt-auto">Learn More <i class="bi bi-arrow-right"></i></span>
+                </a>
             </div>
             {% empty %}
             <div class="col-12">
@@ -48,7 +50,23 @@
             </div>
             {% endfor %}
         </div>
+
+        <div class="cta-banner mt-5">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-8">
+                    <h2 class="h3 fw-bold mb-1">Need a tailored service or product quotation?</h2>
+                    <p class="text-white-50 mb-0">Explore our active pharmaceutical products or connect with our enquiry desk.</p>
+                </div>
+                <div class="col-lg-4 text-lg-end d-flex flex-wrap justify-content-lg-end gap-2">
+                    <a href="{% url 'enquiries:create' %}" class="btn btn-pharma-outline">
+                        Submit Enquiry <i class="bi bi-arrow-right"></i>
+                    </a>
+                    <a href="{% url 'products:list' %}" class="btn btn-outline-light btn-pill px-4 py-2">
+                        View Products
+                    </a>
+                </div>
+            </div>
+        </div>
     </div>
 </section>
 {% endblock %}
-

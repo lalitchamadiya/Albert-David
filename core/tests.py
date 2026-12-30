@@ -259,3 +259,85 @@ class AlbertDavidPIMSTests(TestCase):
         self.assertEqual(resp.status_code, 403)
         enquiry.refresh_from_db()
         self.assertEqual(enquiry.status, "new")
+
+    def test_week2_navigation_and_public_ctas(self):
+        # Verify reusable navbar links to all Week 2 public pages
+        home = self.client.get(reverse("core:home"))
+        self.assertEqual(home.status_code, 200)
+        for nav_url in [
+            reverse("core:home"),
+            reverse("core:about"),
+            reverse("products:list"),
+            reverse("services:list"),
+            reverse("core:activities"),
+            reverse("distributors:info"),
+            reverse("core:contact"),
+        ]:
+            self.assertContains(home, f'href="{nav_url}"')
+
+        # Verify every Week 2 public page includes CTAs to products and enquiries
+        for page_name in ["core:home", "core:about", "core:activities", "core:contact", "services:list"]:
+            resp = self.client.get(reverse(page_name))
+            self.assertEqual(resp.status_code, 200, f"Failed: {page_name}")
+            self.assertContains(resp, reverse("products:list"))
+            self.assertContains(resp, reverse("enquiries:create"))
+            self.assertContains(resp, "footer-ad")
+
+    def test_week2_filters_and_unpublished_hidden(self):
+        hidden_activity = CompanyActivity.objects.create(
+            title="Draft Secret Event",
+            category="news",
+            summary="Should not be public.",
+            content="Internal draft content.",
+            event_date=date(2026, 12, 2),
+            is_published=False,
+        )
+        inactive_service = HealthcareService.objects.create(
+            title="Retired Service Item",
+            service_type="supply",
+            short_description="Should not be public.",
+            description="Inactive service record.",
+            is_active=False,
+        )
+
+        # Activities filter + invalid category handled safely + draft hidden
+        act_list = self.client.get(reverse("core:activities"), {"category": "research"})
+        self.assertContains(act_list, self.activity.title)
+        self.assertNotContains(act_list, hidden_activity.title)
+        self.assertEqual(
+            self.client.get(reverse("core:activities"), {"category": "invalid"}).status_code, 200
+        )
+        self.assertEqual(
+            self.client.get(reverse("core:activity_detail", args=[hidden_activity.slug])).status_code,
+            404,
+        )
+
+        # Services filter + invalid type handled safely + inactive hidden
+        svc_list = self.client.get(reverse("services:list"), {"type": "quality"})
+        self.assertContains(svc_list, self.service.title)
+        self.assertNotContains(svc_list, inactive_service.title)
+        self.assertEqual(
+            self.client.get(reverse("services:list"), {"type": "invalid"}).status_code, 200
+        )
+        self.assertEqual(
+            self.client.get(reverse("services:detail", args=[inactive_service.slug])).status_code,
+            404,
+        )
+
+    def test_week2_about_and_activity_detail_context(self):
+        about_resp = self.client.get(reverse("core:about"))
+        self.assertEqual(about_resp.status_code, 200)
+        self.assertIn("stats", about_resp.context)
+        self.assertEqual(about_resp.context["stats"]["product_count"], 1)
+
+        second_activity = CompanyActivity.objects.create(
+            title="Second Public Activity",
+            category="event",
+            summary="Second summary.",
+            content="Second content.",
+            event_date=date(2026, 12, 10),
+        )
+        detail_resp = self.client.get(reverse("core:activity_detail", args=[self.activity.slug]))
+        self.assertEqual(detail_resp.status_code, 200)
+        self.assertContains(detail_resp, second_activity.title)
+

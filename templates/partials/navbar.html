@@ -32,12 +32,16 @@
                        href="{% url 'services:list' %}">Services</a>
                 </li>
                 <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.namespace == 'core' and request.resolver_match.url_name in 'activities,activity_detail' %}active{% endif %}"
+                       href="{% url 'core:activities' %}">Activities</a>
+                </li>
+                <li class="nav-item">
                     <a class="nav-link {% if request.resolver_match.namespace == 'distributors' %}active{% endif %}"
                        href="{% url 'distributors:info' %}">Distributors</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link {% if request.resolver_match.namespace == 'enquiries' %}active{% endif %}"
-                       href="{% url 'enquiries:create' %}">Enquiries</a>
+                    <a class="nav-link {% if request.resolver_match.namespace == 'core' and request.resolver_match.url_name == 'contact' %}active{% endif %}"
+                       href="{% url 'core:contact' %}">Contact</a>
                 </li>
 
                 {% if user.is_authenticated and user.is_staff %}

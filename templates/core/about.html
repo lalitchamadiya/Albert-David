@@ -1,64 +1,138 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}About Albert David | Pharmaceutical Information &amp; Management System{% endblock %}
 
 {% block content %}
 <section class="page-header">
     <div class="container">
-        <h1 class="h2 fw-bold mb-1">About Albert David PIMS</h1>
-        <p class="mb-0 text-white-50">Advancing accessible pharmaceutical information and structured stakeholder
-            management.</p>
+        <span class="section-pill mb-2">About the Company</span>
+        <h1 class="display-6 fw-bold mb-1">About Albert David PIMS</h1>
+        <p class="mb-0">Advancing accessible pharmaceutical information, healthcare services, and structured stakeholder communication.</p>
     </div>
 </section>
 
-<section class="py-5">
-    <div class="container">
-        <div class="row g-4 align-items-stretch">
-            <div class="col-lg-7">
-                <div class="card-ad p-4 p-md-5 h-100">
-                    <h2 class="h4 fw-bold mb-3">Our Platform Mission</h2>
-                    <p class="text-muted">
-                        Albert David is a web-based pharmaceutical information and management system built to centralize
-                        accurate information about pharmaceutical products, healthcare services, and company activities.
-                    </p>
-                    <p class="text-muted">
-                        Customers can explore formulation details and submit enquiries directly, distributors can access
-                        relevant product and business records through an authorized portal, and administrators oversee
-                        products, customer records, distributor partnerships, and platform content from one unified
-                        console.
-                    </p>
-                    <div class="mt-4 d-flex flex-wrap gap-2">
-                        <a href="{% url 'products:list' %}" class="btn btn-ad-primary">Browse Products</a>
-                        <a href="{% url 'enquiries:create' %}" class="btn btn-outline-secondary">Send an Enquiry</a>
-                    </div>
+<!-- Company Introduction & Mission -->
+<section class="py-5 bg-white border-bottom border-line">
+    <div class="container py-lg-3">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6">
+                <span class="section-pill">Our Mission</span>
+                <h2 class="section-title mb-3">A Centralized Platform for Pharmaceutical Clarity</h2>
+                <p class="text-muted">
+                    Albert David is a web-based pharmaceutical information and management system built to centralize
+                    accurate details about pharmaceutical products, healthcare services, and company activities.
+                </p>
+                <p class="text-muted mb-4">
+                    Customers can explore formulation specifications and submit enquiries directly, distributors can
+                    access relevant product and business records through an authorized portal, and administrators
+                    oversee products, customer records, distributor partnerships, and website content from one unified console.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="{% url 'products:list' %}" class="btn btn-ad-primary btn-pill px-4 py-2">
+                        Explore Products <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                    <a href="{% url 'enquiries:create' %}" class="btn btn-pharma-outline">
+                        Submit Enquiry <i class="bi bi-chat-left-text"></i>
+                    </a>
                 </div>
             </div>
-            <div class="col-lg-5">
-                <div class="card-ad p-4 h-100">
-                    <h2 class="h5 fw-bold mb-3">Core Modules</h2>
-                    <ul class="list-unstyled d-flex flex-column gap-3 mb-0 small">
-                        <li class="d-flex gap-3">
-                            <i class="bi bi-capsule text-success fs-5"></i>
-                            <div><strong>Product Catalog</strong><br><span class="text-muted">Searchable directory of
-                                    formulations, compositions, and storage info.</span></div>
-                        </li>
-                        <li class="d-flex gap-3">
-                            <i class="bi bi-heart-pulse text-primary fs-5"></i>
-                            <div><strong>Healthcare Services</strong><br><span class="text-muted">Quality assurance,
-                                    manufacturing, medical support, and supply services.</span></div>
-                        </li>
-                        <li class="d-flex gap-3">
-                            <i class="bi bi-chat-square-text text-info fs-5"></i>
-                            <div><strong>Enquiry Management</strong><br><span class="text-muted">Validated enquiry
-                                    submission with status tracking by administrators.</span></div>
-                        </li>
-                        <li class="d-flex gap-3">
-                            <i class="bi bi-truck text-warning fs-5"></i>
-                            <div><strong>Distributor &amp; Customer Portals</strong><br><span
-                                    class="text-muted">Role-aware access protecting business and personal
-                                    records.</span></div>
-                        </li>
-                    </ul>
+            <div class="col-lg-6">
+                <div class="editorial-image-frame">
+                    <img src="{% static 'images/about-molecules.jpg' %}" alt="Albert David pharmaceutical research molecular visual">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Key Metrics Strip -->
+<section class="stats-strip bg-sky-soft">
+    <div class="container">
+        <div class="row g-4 text-center text-md-start">
+            <div class="col-6 col-md-3">
+                <div class="stat-open-value">{{ stats.product_count }}+</div>
+                <div class="stat-open-label">Active Formulations</div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-open-value">{{ stats.category_count }}+</div>
+                <div class="stat-open-label">Therapeutic Categories</div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-open-value">{{ stats.service_count }}+</div>
+                <div class="stat-open-label">Healthcare Services</div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-open-value">{{ stats.activity_count }}+</div>
+                <div class="stat-open-label">Company Activities</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Core Platform Modules -->
+<section class="py-5 bg-white">
+    <div class="container py-lg-2">
+        <div class="mb-4">
+            <span class="section-pill">Platform Modules</span>
+            <h2 class="section-title mb-1">Designed Around Real Healthcare Needs</h2>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="card-ad card-ad-hover p-4 h-100 d-flex flex-column">
+                    <div class="icon-box mb-3"><i class="bi bi-capsule"></i></div>
+                    <h3 class="h6 fw-bold mb-2">Product Catalog</h3>
+                    <p class="small text-muted mb-3">Searchable directory of formulations, compositions, dosage forms, and storage guidance.</p>
+                    <a href="{% url 'products:list' %}" class="link-arrow mt-auto">View Products <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card-ad card-ad-hover p-4 h-100 d-flex flex-column">
+                    <div class="icon-box icon-box-sky mb-3"><i class="bi bi-heart-pulse"></i></div>
+                    <h3 class="h6 fw-bold mb-2">Healthcare Services</h3>
+                    <p class="small text-muted mb-3">Sterile manufacturing, quality assurance, cold-chain supply, and medical information desk.</p>
+                    <a href="{% url 'services:list' %}" class="link-arrow mt-auto">View Services <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card-ad card-ad-hover p-4 h-100 d-flex flex-column">
+                    <div class="icon-box mb-3"><i class="bi bi-chat-square-text"></i></div>
+                    <h3 class="h6 fw-bold mb-2">Enquiry Management</h3>
+                    <p class="small text-muted mb-3">Validated enquiry submission with reference tracking and timely administrative updates.</p>
+                    <a href="{% url 'enquiries:create' %}" class="link-arrow mt-auto">Submit Enquiry <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card-ad card-ad-hover p-4 h-100 d-flex flex-column">
+                    <div class="icon-box icon-box-sky mb-3"><i class="bi bi-truck"></i></div>
+                    <h3 class="h6 fw-bold mb-2">Partner Network</h3>
+                    <p class="small text-muted mb-3">Regional distributor directory and dedicated portals for verified partners and customers.</p>
+                    <a href="{% url 'distributors:info' %}" class="link-arrow mt-auto">View Network <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="py-4 bg-white">
+    <div class="container">
+        <div class="cta-banner">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-8">
+                    <h2 class="h3 fw-bold mb-2">Explore our formulations or get in touch</h2>
+                    <p class="text-white-50 mb-0">
+                        Browse detailed product specifications or reach our team directly through the enquiry portal.
+                    </p>
+                </div>
+                <div class="col-lg-4 text-lg-end d-flex flex-wrap justify-content-lg-end gap-2">
+                    <a href="{% url 'products:list' %}" class="btn btn-pharma-outline">
+                        View Products <i class="bi bi-arrow-right"></i>
+                    </a>
+                    <a href="{% url 'core:contact' %}" class="btn btn-outline-light btn-pill px-4 py-2 d-inline-flex align-items-center">
+                        Contact Us
+                    </a>
                 </div>
             </div>
         </div>

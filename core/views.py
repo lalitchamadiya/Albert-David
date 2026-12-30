@@ -36,7 +36,13 @@ def home(request):
 
 
 def about(request):
-    return render(request, "core/about.html")
+    stats = {
+        "product_count": Product.objects.filter(is_active=True).count(),
+        "category_count": ProductCategory.objects.count(),
+        "service_count": HealthcareService.objects.filter(is_active=True).count(),
+        "activity_count": CompanyActivity.objects.filter(is_published=True).count(),
+    }
+    return render(request, "core/about.html", {"stats": stats})
 
 
 def activities_list(request):
@@ -58,7 +64,15 @@ def activities_list(request):
 
 def activity_detail(request, slug):
     activity = get_object_or_404(CompanyActivity, slug=slug, is_published=True)
-    return render(request, "core/activity_detail.html", {"activity": activity})
+    recent_activities = (
+        CompanyActivity.objects.filter(is_published=True)
+        .exclude(pk=activity.pk)[:3]
+    )
+    return render(
+        request,
+        "core/activity_detail.html",
+        {"activity": activity, "recent_activities": recent_activities},
+    )
 
 
 def contact(request):

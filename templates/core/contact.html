@@ -5,18 +5,19 @@
 {% block content %}
 <section class="page-header">
     <div class="container">
-        <h1 class="h2 fw-bold mb-1">Contact &amp; Communication</h1>
-        <p class="mb-0 text-white-50">Reach out for product information, healthcare services, or distribution partnerships.</p>
+        <span class="section-pill mb-2">Contact</span>
+        <h1 class="display-6 fw-bold mb-1">Contact &amp; Communication</h1>
+        <p class="mb-0">Reach out for pharmaceutical product details, healthcare services, or distribution partnerships.</p>
     </div>
 </section>
 
-<section class="py-5">
-    <div class="container">
-        <div class="row g-4">
+<section class="py-5 bg-white">
+    <div class="container py-lg-2">
+        <div class="row g-4 mb-5">
             <div class="col-md-4">
-                <div class="card-ad p-4 h-100">
+                <div class="card-ad card-ad-hover p-4 h-100">
                     <div class="icon-box mb-3"><i class="bi bi-geo-alt"></i></div>
-                    <h2 class="h6 fw-bold">Corporate Office</h2>
+                    <h2 class="h6 fw-bold mb-2">Corporate Office</h2>
                     <p class="small text-muted mb-0">
                         Albert David Pharmaceutical Information Center<br>
                         Kolkata, West Bengal, India
@@ -24,25 +25,67 @@
                 </div>
             </div>
             <div class="col-md-4">
-                <div class="card-ad p-4 h-100">
-                    <div class="icon-box icon-box-navy mb-3"><i class="bi bi-envelope"></i></div>
-                    <h2 class="h6 fw-bold">General &amp; Medical Queries</h2>
-                    <p class="small text-muted mb-0">
-                        info@albertdavid-pims.example<br>
-                        Mon – Fri, 9:30 AM – 6:00 PM IST
-                    </p>
+                <div class="card-ad card-ad-hover p-4 h-100">
+                    <div class="icon-box icon-box-sky mb-3"><i class="bi bi-envelope"></i></div>
+                    <h2 class="h6 fw-bold mb-2">General &amp; Medical Queries</h2>
+                    <p class="small text-muted mb-1">info@albertdavid-pims.example</p>
+                    <p class="small text-muted mb-0"><i class="bi bi-telephone me-1"></i>+91 33 4000 1000</p>
                 </div>
             </div>
             <div class="col-md-4">
-                <div class="card-ad p-4 h-100">
-                    <div class="icon-box mb-3"><i class="bi bi-chat-dots"></i></div>
-                    <h2 class="h6 fw-bold">Submit a Formal Enquiry</h2>
-                    <p class="small text-muted mb-3">Use our online enquiry form to track responses directly.</p>
-                    <a href="{% url 'enquiries:create' %}" class="btn btn-ad-teal btn-sm">Open Enquiry Form</a>
+                <div class="card-ad card-ad-hover p-4 h-100">
+                    <div class="icon-box mb-3"><i class="bi bi-clock"></i></div>
+                    <h2 class="h6 fw-bold mb-2">Working Hours</h2>
+                    <p class="small text-muted mb-0">
+                        Monday – Friday: 9:30 AM – 6:00 PM IST<br>
+                        Saturday &amp; Sunday: Closed
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 align-items-stretch">
+            <div class="col-lg-7">
+                <div class="card-ad p-4 p-md-5 h-100">
+                    <span class="section-pill">How We Can Help</span>
+                    <h2 class="h4 fw-bold mb-3">Dedicated Communication Channels</h2>
+                    <div class="d-flex flex-column gap-3">
+                        <div class="p-3 rounded-3 bg-sky-soft border border-line">
+                            <div class="fw-semibold small text-royal mb-1"><i class="bi bi-capsule me-2 text-cobalt"></i>Product Information Enquiries</div>
+                            <p class="small text-muted mb-0">Request compositions, dosage forms, pack sizes, or storage documentation for active formulations.</p>
+                        </div>
+                        <div class="p-3 rounded-3 bg-sky-soft border border-line">
+                            <div class="fw-semibold small text-royal mb-1"><i class="bi bi-truck me-2 text-cobalt"></i>Distributor Partnerships</div>
+                            <p class="small text-muted mb-0">Connect with our regional network team to apply as an authorized pharmaceutical distributor.</p>
+                        </div>
+                        <div class="p-3 rounded-3 bg-sky-soft border border-line">
+                            <div class="fw-semibold small text-royal mb-1"><i class="bi bi-heart-pulse me-2 text-cobalt"></i>Healthcare Services Support</div>
+                            <p class="small text-muted mb-0">Coordinate sterile manufacturing, quality assurance, or hospital supply enquiries.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="cta-banner h-100 d-flex flex-column justify-content-between">
+                    <div>
+                        <span class="section-pill mb-3">Online Desk</span>
+                        <h2 class="h3 fw-bold mb-3">Ready to submit an enquiry?</h2>
+                        <p class="text-white-50 mb-4">
+                            Send your question through our validated enquiry form and receive a reference ID to track status updates.
+                        </p>
+                    </div>
+                    <div class="d-flex flex-column gap-2">
+                        <a href="{% url 'enquiries:create' %}" class="btn btn-pharma-outline justify-content-center">
+                            Open Enquiry Form <i class="bi bi-arrow-right"></i>
+                        </a>
+                        <a href="{% url 'products:list' %}" class="btn btn-outline-light btn-pill py-2 justify-content-center d-inline-flex align-items-center gap-2">
+                            <i class="bi bi-capsule"></i>Browse Pharmaceutical Products
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 </section>
 {% endblock %}
-

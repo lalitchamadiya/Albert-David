@@ -6,29 +6,52 @@
 <section class="page-header">
     <div class="container">
         <span class="badge badge-soft-teal mb-2">{{ activity.get_category_display }}</span>
-        <h1 class="h2 fw-bold mb-1">{{ activity.title }}</h1>
-        <p class="small text-white-50 mb-0"><i class="bi bi-calendar3 me-1"></i>{{ activity.event_date|date:"d F Y" }}</p>
+        <h1 class="display-6 fw-bold mb-1">{{ activity.title }}</h1>
+        <p class="small mb-0"><i class="bi bi-calendar3 me-1"></i>{{ activity.event_date|date:"d F Y" }}</p>
     </div>
 </section>
 
-<section class="py-5">
+<section class="py-5 bg-white">
     <div class="container">
-        <div class="row justify-content-center">
-            <div class="col-lg-9">
+        <div class="row g-4">
+            <div class="col-lg-8">
                 <div class="card-ad p-4 p-md-5">
                     {% if activity.image %}
-                    <img src="{{ activity.image.url }}" alt="{{ activity.title }}" class="img-fluid rounded-3 mb-4 w-100" style="max-height:380px;object-fit:cover;">
+                    <img src="{{ activity.image.url }}" alt="{{ activity.title }}" class="img-fluid rounded-4 mb-4 w-100" style="max-height:380px;object-fit:cover;">
                     {% endif %}
-                    <p class="lead fw-medium text-dark mb-3">{{ activity.summary }}</p>
+                    <p class="lead fw-medium text-royal mb-3">{{ activity.summary }}</p>
                     <div class="text-muted">{{ activity.content|linebreaks }}</div>
                     <hr class="my-4">
-                    <a href="{% url 'core:activities' %}" class="btn btn-outline-secondary btn-sm">
-                        <i class="bi bi-arrow-left me-1"></i>Back to Activities
-                    </a>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="{% url 'core:activities' %}" class="btn btn-outline-secondary btn-pill btn-sm px-3">
+                            <i class="bi bi-arrow-left me-1"></i>Back to Activities
+                        </a>
+                        <a href="{% url 'products:list' %}" class="btn btn-ad-primary btn-pill btn-sm px-3">
+                            Explore Products
+                        </a>
+                        <a href="{% url 'enquiries:create' %}" class="btn btn-ad-teal btn-pill btn-sm px-3">
+                            Submit Enquiry
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card-ad p-4">
+                    <h2 class="h6 fw-bold mb-3">Recent Updates</h2>
+                    <div class="d-flex flex-column gap-2">
+                        {% for item in recent_activities %}
+                        <a href="{% url 'core:activity_detail' item.slug %}" class="p-3 rounded-3 text-decoration-none text-reset border border-line bg-sky-soft">
+                            <div class="fw-semibold small text-royal mb-1">{{ item.title }}</div>
+                            <div class="text-muted" style="font-size:0.78rem;">{{ item.get_category_display }} &bull; {{ item.event_date|date:"d M Y" }}</div>
+                        </a>
+                        {% empty %}
+                        <p class="small text-muted mb-0">No other activities available.</p>
+                        {% endfor %}
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 </section>
 {% endblock %}
-

@@ -5,19 +5,20 @@
 {% block content %}
 <section class="page-header">
     <div class="container">
-        <h1 class="h2 fw-bold mb-1">Company Activities</h1>
-        <p class="mb-0 text-white-50">Latest news, healthcare events, research milestones, and outreach initiatives.</p>
+        <span class="section-pill mb-2">Activities</span>
+        <h1 class="display-6 fw-bold mb-1">Company Activities</h1>
+        <p class="mb-0">Latest company news, healthcare events, research milestones, and community outreach initiatives.</p>
     </div>
 </section>
 
-<section class="py-5">
+<section class="py-5 bg-white">
     <div class="container">
         <div class="d-flex flex-wrap gap-2 mb-4">
             <a href="{% url 'core:activities' %}"
-               class="btn btn-sm {% if not selected_category %}btn-ad-primary{% else %}btn-outline-secondary{% endif %}">All</a>
+               class="btn btn-sm btn-pill px-3 {% if not selected_category %}btn-ad-primary{% else %}btn-outline-secondary{% endif %}">All</a>
             {% for value, label in categories %}
             <a href="{% url 'core:activities' %}?category={{ value }}"
-               class="btn btn-sm {% if selected_category == value %}btn-ad-primary{% else %}btn-outline-secondary{% endif %}">
+               class="btn btn-sm btn-pill px-3 {% if selected_category == value %}btn-ad-primary{% else %}btn-outline-secondary{% endif %}">
                 {{ label }}
             </a>
             {% endfor %}
@@ -26,7 +27,7 @@
         <div class="row g-4">
             {% for activity in activities %}
             <div class="col-md-6 col-lg-4">
-                <article class="card-ad card-ad-hover h-100 d-flex flex-column">
+                <a href="{% url 'core:activity_detail' activity.slug %}" class="card-ad card-ad-hover h-100 d-flex flex-column overflow-hidden text-decoration-none text-reset">
                     {% if activity.image %}
                         <img src="{{ activity.image.url }}" alt="{{ activity.title }}" class="media-thumb">
                     {% else %}
@@ -39,11 +40,9 @@
                         </div>
                         <h2 class="h5 fw-bold mb-2">{{ activity.title }}</h2>
                         <p class="small text-muted mb-3">{{ activity.summary }}</p>
-                        <a href="{% url 'core:activity_detail' activity.slug %}" class="btn btn-sm btn-outline-secondary mt-auto align-self-start">
-                            Read More
-                        </a>
+                        <span class="link-arrow mt-auto">Read More <i class="bi bi-arrow-right"></i></span>
                     </div>
-                </article>
+                </a>
             </div>
             {% empty %}
             <div class="col-12">
@@ -53,7 +52,23 @@
             </div>
             {% endfor %}
         </div>
+
+        <div class="cta-banner mt-5">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-8">
+                    <h2 class="h3 fw-bold mb-1">Interested in our products or upcoming initiatives?</h2>
+                    <p class="text-white-50 mb-0">Explore the pharmaceutical catalog or send an enquiry to our team.</p>
+                </div>
+                <div class="col-lg-4 text-lg-end d-flex flex-wrap justify-content-lg-end gap-2">
+                    <a href="{% url 'products:list' %}" class="btn btn-pharma-outline">
+                        Explore Products <i class="bi bi-arrow-right"></i>
+                    </a>
+                    <a href="{% url 'enquiries:create' %}" class="btn btn-outline-light btn-pill px-4 py-2">
+                        Submit Enquiry
+                    </a>
+                </div>
+            </div>
+        </div>
     </div>
 </section>
 {% endblock %}
-

@@ -6,24 +6,29 @@
 <section class="page-header">
     <div class="container">
         <span class="badge badge-soft-teal mb-2">{{ service.get_service_type_display }}</span>
-        <h1 class="h2 fw-bold mb-1">{{ service.title }}</h1>
+        <h1 class="display-6 fw-bold mb-1">{{ service.title }}</h1>
     </div>
 </section>
 
-<section class="py-5">
+<section class="py-5 bg-white">
     <div class="container">
         <div class="row g-4">
             <div class="col-lg-8">
                 <div class="card-ad p-4 p-md-5">
                     {% if service.image %}
-                    <img src="{{ service.image.url }}" alt="{{ service.title }}" class="img-fluid rounded-3 mb-4 w-100" style="max-height:320px;object-fit:cover;">
+                    <img src="{{ service.image.url }}" alt="{{ service.title }}" class="img-fluid rounded-4 mb-4 w-100" style="max-height:320px;object-fit:cover;">
                     {% endif %}
-                    <p class="lead text-dark mb-3">{{ service.short_description }}</p>
+                    <p class="lead fw-medium text-royal mb-3">{{ service.short_description }}</p>
                     <div class="text-muted">{{ service.description|linebreaks }}</div>
                     <hr class="my-4">
-                    <a href="{% url 'enquiries:create' %}" class="btn btn-ad-teal">
-                        <i class="bi bi-chat-left-text me-1"></i>Request Service Information
-                    </a>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="{% url 'enquiries:create' %}" class="btn btn-ad-teal btn-pill px-4">
+                            <i class="bi bi-chat-left-text me-1"></i>Request Service Information
+                        </a>
+                        <a href="{% url 'products:list' %}" class="btn btn-pharma-outline">
+                            Explore Products <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
                 </div>
             </div>
             <div class="col-lg-4">
@@ -31,8 +36,8 @@
                     <h2 class="h6 fw-bold mb-3">Other Services</h2>
                     <div class="d-flex flex-column gap-2">
                         {% for item in other_services %}
-                        <a href="{% url 'services:detail' item.slug %}" class="p-2 rounded text-decoration-none text-reset border">
-                            <div class="fw-medium small">{{ item.title }}</div>
+                        <a href="{% url 'services:detail' item.slug %}" class="p-3 rounded-3 text-decoration-none text-reset border border-line bg-sky-soft">
+                            <div class="fw-semibold small text-royal">{{ item.title }}</div>
                             <div class="text-muted" style="font-size:0.78rem;">{{ item.get_service_type_display }}</div>
                         </a>
                         {% empty %}
@@ -45,4 +50,3 @@
     </div>
 </section>
 {% endblock %}
-
