@@ -5,12 +5,17 @@ Configured with environment-based secrets via python-decouple.
 Never commit real secret keys, passwords, or local .env files.
 """
 
+import os
 from pathlib import Path
+from urllib.parse import parse_qs, urlparse
+
 from decouple import Csv, config
 from django.core.exceptions import ImproperlyConfigured
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+IS_VERCEL = bool(os.environ.get("VERCEL"))
 
 
 # Security settings
@@ -30,9 +35,17 @@ if not SECRET_KEY:
 
 ALLOWED_HOSTS = config(
     "DJANGO_ALLOWED_HOSTS",
-    default="127.0.0.1,localhost",
+    default="127.0.0.1,localhost,.vercel.app",
     cast=Csv(),
 )
+
+CSRF_TRUSTED_ORIGINS = config(
+    "DJANGO_CSRF_TRUSTED_ORIGINS",
+    default="https://*.vercel.app",
+    cast=Csv(),
+)
+
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
 
 # Application definition
@@ -55,6 +68,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -84,13 +98,46 @@ TEMPLATES = [
 WSGI_APPLICATION = "AlbertDavidPIMS.wsgi.application"
 
 
-# Database (SQLite for development & testing)
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
+# Database
+# Uses PostgreSQL when DATABASE_URL is provided (recommended for Vercel).
+# Falls back to /tmp/db.sqlite3 (ephemeral) on Vercel or local db.sqlite3 otherwise.
+DATABASE_URL = config("DATABASE_URL", default="").strip()
+if DATABASE_URL:
+    parsed_db = urlparse(DATABASE_URL)
+    if parsed_db.scheme not in ("postgres", "postgresql"):
+        raise ImproperlyConfigured(
+            "Unsupported DATABASE_URL scheme. Use postgres:// or postgresql://."
+        )
+    query_params = parse_qs(parsed_db.query)
+    db_options = {}
+    if "sslmode" in query_params and query_params["sslmode"]:
+        db_options["sslmode"] = query_params["sslmode"][0]
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.postgresql",
+            "NAME": parsed_db.path.lstrip("/"),
+            "USER": parsed_db.username or "",
+            "PASSWORD": parsed_db.password or "",
+            "HOST": parsed_db.hostname or "",
+            "PORT": str(parsed_db.port or 5432),
+            "CONN_MAX_AGE": 60,
+            "OPTIONS": db_options,
+        }
     }
-}
+elif IS_VERCEL:
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": Path("/tmp/db.sqlite3"),
+        }
+    }
+else:
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": BASE_DIR / "db.sqlite3",
+        }
+    }
 
 
 # Password validation
@@ -117,10 +164,20 @@ USE_I18N = True
 USE_TZ = True
 
 
-# Static files (CSS, JavaScript, Images)
+# Static files (CSS, JavaScript, Images) served via WhiteNoise on serverless/production
 STATIC_URL = "/static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 STATIC_ROOT = BASE_DIR / "staticfiles"
+WHITENOISE_USE_FINDERS = True
+
+STORAGES = {
+    "default": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+    },
+    "staticfiles": {
+        "BACKEND": "whitenoise.storage.CompressedStaticFilesStorage",
+    },
+}
 
 # Media files (uploaded product, service, and activity images)
 MEDIA_URL = "/media/"
